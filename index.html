@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quixar — Privacy Policy & Terms</title>
+  <meta name="description" content="Privacy Policy and Terms of Use for Quixar — the free movie discovery app.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #080808;
+      --white: #f0ede8;
+      --dim: rgba(240,237,232,0.45);
+      --faint: rgba(240,237,232,0.07);
+      --green: #90cea1;
+      --blue: #01b4e4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Grain ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 22px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--faint);
+      backdrop-filter: blur(14px);
+      background: rgba(8,8,8,0.75);
+    }
+
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-back {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      color: var(--dim);
+      text-decoration: none;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s;
+    }
+    .nav-back:hover { color: var(--white); }
+    .nav-back svg { width: 12px; height: 12px; }
+
+    /* ── Layout ── */
+    .page-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 140px 48px 100px;
+    }
+
+    /* ── Header ── */
+    .page-header {
+      margin-bottom: 64px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .page-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--blue);
+    }
+
+    .page-title {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .page-title em {
+      font-style: italic;
+      color: var(--dim);
+    }
+
+    .page-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: rgba(240,237,232,0.25);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* ── Tab Nav ── */
+    .tab-nav {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--faint);
+      margin-bottom: 56px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.4s;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 14px 24px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dim);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+      position: relative;
+    }
+
+    .tab-btn:first-child {
+      border-right: 1px solid var(--faint);
+    }
+
+    .tab-btn.active {
+      background: var(--faint);
+      color: var(--white);
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: rgba(240,237,232,0.03);
+      color: rgba(240,237,232,0.7);
+    }
+
+    /* ── Tab Panels ── */
+    .tab-panel { display: none; }
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    /* ── Section ── */
+    .policy-section {
+      margin-bottom: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--faint);
+    }
+
+    .policy-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .section-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--dim);
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .section-body:last-child { margin-bottom: 0; }
+
+    /* ── Info Cards ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .info-card {
+      padding: 20px;
+      border: 1px solid var(--faint);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .info-card-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--dim);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .info-card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .info-card-body {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--dim);
+      line-height: 1.7;
+    }
+
+    /* ── Highlight Box ── */
+    .highlight-box {
+      border-left: 2px solid var(--green);
+      padding: 16px 20px;
+      background: rgba(144,206,161,0.04);
+      margin: 20px 0;
+    }
+
+    .highlight-box p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: rgba(240,237,232,0.65);
+      line-height: 1.75;
+    }
+
+    /* ── TMDb Badge ── */
+    .tmdb-badge {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 24px;
+      border: 1px solid var(--faint);
+      margin-top: 20px;
+      background: rgba(1,180,228,0.03);
+    }
+
+    .tmdb-circles {
+      display: flex;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .tmdb-c1 {
+      width: 18px; height: 18px;
+      background: #90cea1;
+      border-radius: 50%;
+    }
+
+    .tmdb-c2 {
+      width: 18px; height: 18px;
+      background: #01b4e4;
+      border-radius: 50%;
+      margin-left: -6px;
+    }
+
+    .tmdb-text {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--dim);
+      line-height: 1.7;
+    }
+
+    .tmdb-text a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .tmdb-text a:hover { text-decoration: underline; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--faint);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      max-width: 100%;
+    }
+
+    .footer-logo {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+    }
+
+    .footer-note {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(240,237,232,0.2);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      nav { padding: 18px 20px; }
+      .page-wrap { padding: 110px 20px 80px; }
+      footer { padding: 32px 20px; flex-direction: column; align-items: flex-start; }
+      .tab-btn { padding: 12px 16px; font-size: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <a href="index.html" class="nav-logo">Quixar</a>
+    <a href="index.html" class="nav-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M19 12H5M12 5l-7 7 7 7"/>
+      </svg>
+      Back to home
+    </a>
+  </nav>
+
+  <div class="page-wrap">
+
+    <!-- Header -->
+    <div class="page-header">
+      <p class="page-eyebrow">Legal</p>
+      <h1 class="page-title">Privacy &amp; <em>Terms</em></h1>
+      <p class="page-meta">Last updated — January 2025 &nbsp;·&nbsp; Quixar v1.0.0</p>
+    </div>
+
+    <!-- Tab Nav -->
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab('privacy', this)">Privacy Policy</button>
+      <button class="tab-btn" onclick="switchTab('terms', this)">Terms of Use</button>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════ -->
+    <!-- PRIVACY POLICY TAB                                       -->
+    <!-- ════════════════════════════════════════════════════════ -->
+    <div id="privacy" class="tab-panel active">
+
+      <div class="policy-section reveal">
+        <p class="section-num">Overview</p>
+        <h2 class="section-title">Your Privacy Matters</h2>
+        <p class="section-body">Quixar is a free movie discovery app. We built it with a simple principle: you should be able to use an app without handing over your personal data. This policy explains exactly what happens — and what doesn't — when you use Quixar.</p>
+      </div>
+
+      <div class="policy-section reveal">
+        <p class="section-num">01</p>
+        <h2 class="section-title">Data We Collect</h2>
+        <p class="section-body">Quixar does not collect, store, or transmit any personal data. We do not require an account, an email address, or any personal information to use the app.</p>
+        <div class="card-grid">
+          <div class="info-card">
+            <p class="info-card-label">Bookmarks</p>
+            <h3 class="info-card-title">Stored Locally</h3>
+            <p class="info-card-body">Your saved movies are stored only on your device using SharedPreferences. This data never leaves your phone and is never accessible to us.</p>
+          </div>
+          <div class="info-card">
+            <p class="info-card-label">Browsing</p>
+            <h3 class="info-card-title">Not Logged</h3>
+            <p class="info-card-body">We do not log, track, or store what movies you view, search for, or interact with inside the app.</p>
+          </div>
+          <div class="info-card">
+            <p class="info-card-label">Identity</p>
+            <h3 class="info-card-title">Not Required</h3>
+            <p class="info-card-body">No sign-up, no login, no email. Quixar works completely anonymously from the moment you open it.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="policy-section reveal">
+        <p class="section-num">02</p>
+        <h2 class="section-title">Advertising — Google AdMob</h2>
+        <p class="section-body">Quixar is free and supported by advertisements served through Google AdMob. AdMob may use device identifiers and inferred interests to serve personalised ads.</p>
+        <div class="highlight-box">
+          <p>You can manage or opt out of ad personalisation at any time through your device's Google account settings or by visiting <strong>g.co/adsettings</strong>. Google's full privacy policy is available at <strong>policies.google.com/privacy</strong>.</p>
+        </div>
+        <p class="section-body">We do not control the content of advertisements, nor do we receive personal data from AdMob about individual users.</p>
+      </div>
+
+      <div class="policy-section reveal">
+        <p class="section-num">03</p>
+        <h2 class="section-title">Third-Party Services</h2>
+        <p class="section-body">Quixar integrates with the following third-party services. Each operates under their own privacy policy.</p>
+        <div class="tmdb-badge">
+          <div class="tmdb-circles">
+            <div class="tmdb-c1"></div>
+            <div class="tmdb-c2"></div>
+          </div>
+          <p class="tmdb-text">
+            <strong>The Movie Database (TMDb)</strong> — All movie data, posters, and metadata are sourced from TMDb's API. This product uses the TMDb API but is not endorsed or certified by TMDb. TMDb's privacy policy applies to data served through their API. Visit <a href="https://www.themoviedb.org" target="_blank" rel="noopener">themoviedb.org</a>.
+          </p>
+        </div>
+        <div class="card-grid" style="margin-top:12px;">
+          <div class="info-card">
+            <p class="info-card-label">Google AdMob</p>
+            <h3 class="info-card-title">Ad Network</h3>
+            <p class="info-card-body">Google may collect device and usage signals to serve relevant ads. See policies.google.com/privacy.</p>
+          </div>
+          <div class="info-card">
+            <p class="info-card-label">Flutter</p>
+            <h3 class="info-card-title">App Framework</h3>
+            <p class="info-card-body">Quixar is built with Flutter by Google. Flutter itself does not collect user data.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="policy-section reveal">
+        <p class="section-num">04</p>
+        <h2 class="section-title">Children's Privacy</h2>
+        <p class="section-body">Quixar is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you are a parent or guardian and believe your child has provided personal data through the app, please contact us and we will take appropriate steps.</p>
+      </div>
+
+      <div class="policy-section reveal">
+        <p class="section-num">05</p>
+        <h2 class="section-title">Changes to This Policy</h2>
+        <p class="section-body">We may update this privacy policy from time to time. When we do, we will update the "Last updated" date at the top of this page. Continued use of the app after changes are posted constitutes your acceptance of the updated policy.</p>
+      </div>
+
+      <div class="policy-section reveal">
+        <p class="section-num">06</p>
+        <h2 class="section-title">Contact</h2>
+        <p class="section-body">If you have any questions or concerns about this privacy policy, please reach out via the Google Play Store listing or through our app support page. We take all privacy inquiries seriously.</p>
+      </div>
+
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════ -->
+    <!-- TERMS OF USE TAB                                         -->
+    <!-- ════════════════════════════════════════════════════════ -->
+    <div id="terms" class="tab-panel">
+
+      <div class="policy-section reveal">
+        <p class="section-num">Overview</p>
+        <h2 class="section-title">Terms of Use</h2>
+        <p class="section-body">By downloading, installing, or using Quixar, you agree to be bound by these Terms of Use. If you do not agree to these terms, please do not use the app.</p>
+      </div>
+
+      <div class="policy-section reveal">
+        <p class="section-num">01</p>
+        <h2 class="section-title">Licence to Use</h2>
+        <p class="section-body">Quixar grants you a personal, non-exclusive, non-transferable, revocable licence to use the app on your personal device solely for personal, non-commercial purposes.</p>
+        <div class="highlight-box">
+          <p>This licence does not allow you to copy, modify, distribute, sell, or lease any part of the app, nor may you reverse engineer or attempt to extract the source code.</p>
+        </div>
+      </div>
+
+      <div class="policy-section reveal">
+        <p class="section-num">02</p>
+        <h2 class="section-title">Movie Data & Content</h2>
+        <p class="section-body">All movie data, posters, images, and metadata displayed in Quixar are sourced from The Movie Database (TMDb). This content is provided for personal, informational use only.</p>
+        <p class="section-body">You may not scrape, copy, redistribute, or use any TMDb-sourced content for commercial purposes. All TMDb content remains the property of TMDb and its respective rights holders.</p>
+        <div class="tmdb-badge">
+          <div class="tmdb-circles">
+            <div class="tmdb-c1"></div>
+            <div class="tmdb-c2"></div>
+          </div>
+          <p class="tmdb-text">This product uses the TMDb API but is not endorsed or certified by TMDb. Visit <a href="https://www.themoviedb.org" target="_blank" rel="noopener">themoviedb.org</a> for TMDb's own terms of use.</p>
+        </div>
+      </div>
+
+      <div class="policy-section reveal">
+        <p class="section-num">03</p>
+        <h2 class="section-title">Acceptable Use</h2>
+        <p class="section-body">You agree to use Quixar only for lawful purposes. You must not use the app in any way that:</p>
+        <div class="card-grid">
+          <div class="info-card">
+            <p class="info-card-label">Prohibited</p>
+            <h3 class="info-card-title">Unlawful Activity</h3>
+            <p class="info-card-body">Use the app to engage in or facilitate any illegal activity in your jurisdiction.</p>
+          </div>
+          <div class="info-card">
+            <p class="info-card-label">Prohibited</p>
+            <h3 class="info-card-title">App Interference</h3>
+            <p class="info-card-body">Attempt to disrupt, damage, or gain unauthorised access to the app or its underlying systems.</p>
+          </div>
+          <div class="info-card">
+            <p class="info-card-label">Prohibited</p>
+            <h3 class="info-card-title">Data Harvesting</h3>
+            <p class="info-card-body">Use automated means to scrape, extract, or harvest any content or data from the app.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="policy-section reveal">
+        <p class="section-num">04</p>
+        <h2 class="section-title">Disclaimer of Warranties</h2>
+        <p class="section-body">Quixar is provided "as is" and "as available" without any warranties of any kind, either express or implied. We do not warrant that the app will be uninterrupted, error-free, or free of viruses or other harmful components.</p>
+        <p class="section-body">We do not guarantee the accuracy, completeness, or timeliness of any movie data or information displayed in the app, as this content is sourced from a third-party API.</p>
+      </div>
+
+      <div class="policy-section reveal">
+        <p class="section-num">05</p>
+        <h2 class="section-title">Limitation of Liability</h2>
+        <p class="section-body">To the fullest extent permitted by applicable law, Quixar and its developers shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use the app.</p>
+      </div>
+
+      <div class="policy-section reveal">
+        <p class="section-num">06</p>
+        <h2 class="section-title">Termination</h2>
+        <p class="section-body">We reserve the right to suspend or terminate access to Quixar at any time, without notice, for conduct that we believe violates these terms or is harmful to other users, us, third parties, or for any other reason at our sole discretion.</p>
+      </div>
+
+      <div class="policy-section reveal">
+        <p class="section-num">07</p>
+        <h2 class="section-title">Changes to These Terms</h2>
+        <p class="section-body">We may revise these terms at any time by updating this page. The "Last updated" date at the top of this document will reflect when changes were made. Continued use of the app following any changes constitutes your acceptance of the new terms.</p>
+      </div>
+
+      <div class="policy-section reveal">
+        <p class="section-num">08</p>
+        <h2 class="section-title">Contact</h2>
+        <p class="section-body">For questions about these terms, please reach out via the Google Play Store listing page or through our app support channel. We will respond as promptly as possible.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p class="footer-logo">Quixar</p>
+    <p class="footer-note">This product uses the TMDb API but is not endorsed or certified by TMDb &nbsp;·&nbsp; &copy; 2025 Quixar</p>
+  </footer>
+
+  <script>
+    // ── Tab switching ──
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+
+      // Re-trigger reveal for newly visible items
+      document.querySelectorAll(`#${id} .reveal`).forEach((el, i) => {
+        el.classList.remove('visible');
+        setTimeout(() => el.classList.add('visible'), i * 80);
+      });
+    }
+
+    // ── Scroll reveal ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
